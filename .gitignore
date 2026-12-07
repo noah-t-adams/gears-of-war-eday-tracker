@@ -1,0 +1,9 @@
+# Visual Studio and .NET
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Published executables
+/outputs/
