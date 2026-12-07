@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <AssemblyTitle>E-Day Collectible Tracker</AssemblyTitle>
-    <Product>E-Day Collectible Tracker</Product>
-    <Description>Read-only campaign collectible tracker for Gears of War: E-Day.</Description>
+    <AssemblyTitle>E-Day Campaign Tracker</AssemblyTitle>
+    <Product>E-Day Campaign Tracker</Product>
+    <Description>Read-only campaign progress tracker for Gears of War: E-Day.</Description>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>

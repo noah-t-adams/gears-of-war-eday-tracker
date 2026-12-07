@@ -15,7 +15,7 @@ public sealed record AuditResult(int Collected, int Total, IReadOnlyList<Collect
 public static class CollectibleAudit
 {
     private const int CatalogSize = 140;
-    private const string AccountClass = "/Script/TCAccountProgress.TCAccountProgressSubsystem";
+    internal const string AccountClass = "/Script/TCAccountProgress.TCAccountProgressSubsystem";
     private static readonly Regex ArrayHeader = new(
         @"CollectibleStates\x00\x0E\x00\x00\x00ArrayProperty\x00(?<size>.{4})\x0F\x00\x00\x00StructProperty\x00\x03\x00\x00\x00\x00(?<count>.{4})",
         RegexOptions.Singleline);
@@ -40,29 +40,31 @@ public static class CollectibleAudit
         return new AuditResult(collected.Count, catalog.Count, missing, save.LastWritten);
     }
 
-    private static SaveSnapshot FindGamePassSave()
+    internal static string GamePassRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        @"Packages\Microsoft.Fairlightbasegame_8wekyb3d8bbwe\SystemAppData\wgs");
+
+    internal static SaveSnapshot FindGamePassSave(string saveClass = AccountClass, string label = "E-Day account progress")
     {
-        var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            @"Packages\Microsoft.Fairlightbasegame_8wekyb3d8bbwe\SystemAppData\wgs");
+        var root = GamePassRoot;
         if (!Directory.Exists(root))
             throw new DirectoryNotFoundException("No local Game Pass save folder found. Sync the game once or choose a saved copy.");
 
         var saves = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories)
             .Where(path => !Path.GetFileName(path).StartsWith("container", StringComparison.OrdinalIgnoreCase))
-            .Select(ReadSave)
+            .Select(path => ReadSave(path, saveClass))
             .OfType<SaveSnapshot>()
             .Take(2)
             .ToArray();
 
         return saves.Length switch
         {
-            0 => throw new FileNotFoundException("No local E-Day account save found. Sync the game once or choose a saved copy."),
+            0 => throw new FileNotFoundException($"No local {label} save found. Sync the game or choose a saved copy."),
             1 => saves[0],
-            _ => throw new InvalidDataException("More than one E-Day account save was found. Choose the account save you want to scan.")
+            _ => throw new InvalidDataException($"More than one {label} save was found. Choose the save you want to scan.")
         };
     }
 
-    private static SaveSnapshot? ReadSave(string path)
+    internal static SaveSnapshot? ReadSave(string path, string saveClass = AccountClass)
     {
         var file = new FileInfo(path);
         var lastWritten = file.LastWriteTimeUtc;
@@ -84,15 +86,19 @@ public static class CollectibleAudit
 
         // Latin-1 maintains one character per byte so tag matches are valid offsets.
         var data = Encoding.Latin1.GetString(bytes);
-        if (!data.Contains(AccountClass, StringComparison.Ordinal))
+        if (!data.Contains(saveClass, StringComparison.Ordinal))
             return null;
 
         file.Refresh();
         if (!file.Exists || file.Length != bytes.Length || file.LastWriteTimeUtc != lastWritten)
             throw new IOException("The game updated its save during the scan. Refresh once the save finishes.");
 
-        return new SaveSnapshot(bytes, data, lastWritten.ToLocalTime());
+        return new SaveSnapshot(bytes, data, lastWritten.ToLocalTime(), path);
     }
+
+    internal static IEnumerable<Collectible> CatalogItems => Catalog.Value.Values;
+
+    internal static IReadOnlySet<string> ReadKnownCollectibleIds(SaveSnapshot save) => ReadCollectedIds(save, Catalog.Value);
 
     private static HashSet<string> ReadCollectedIds(SaveSnapshot save, Dictionary<string, Collectible> catalog)
     {
@@ -155,5 +161,5 @@ public static class CollectibleAudit
         return catalog;
     }
 
-    private sealed record SaveSnapshot(byte[] Bytes, string Data, DateTime LastWritten);
+    internal sealed record SaveSnapshot(byte[] Bytes, string Data, DateTime LastWritten, string Path);
 }

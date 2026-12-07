@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\..\tools\EDayCollectibles.csv" LogicalName="EDayTracker.Catalog.csv" />
+    <EmbeddedResource Include="..\..\tools\EDayCampaignItems.csv" LogicalName="EDayTracker.CampaignItems.csv" />
   </ItemGroup>
 </Project>

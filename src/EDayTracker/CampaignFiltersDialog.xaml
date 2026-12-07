@@ -1,0 +1,15 @@
+<ContentDialog
+    x:Class="EDayTracker.CampaignFiltersDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Filters" PrimaryButtonText="Apply" CloseButtonText="Cancel" DefaultButton="Primary">
+    <StackPanel Spacing="12">
+        <ComboBox x:Name="ItemType" Header="Item type" HorizontalAlignment="Stretch" />
+        <ComboBox x:Name="Act" Header="Act" HorizontalAlignment="Stretch" />
+        <ComboBox x:Name="Chapter" Header="Chapter" HorizontalAlignment="Stretch" />
+        <StackPanel>
+            <CheckBox x:Name="ShowFound" Content="Show found" />
+            <CheckBox x:Name="ShowUnverified" Content="Show unverified" />
+        </StackPanel>
+    </StackPanel>
+</ContentDialog>
