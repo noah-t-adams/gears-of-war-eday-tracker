@@ -1,19 +1,18 @@
 using System.IO;
-using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using TextFieldParser = Microsoft.VisualBasic.FileIO.TextFieldParser;
 
-namespace EDayTracker;
+namespace EDayTracker.Core;
 
-internal sealed record Collectible(string Id, string Chapter, string ChapterName, string Item, Uri MapUrl)
+public sealed record Collectible(string Id, string Chapter, string ChapterName, string Item, Uri MapUrl)
 {
     public string ChapterLabel => $"{Chapter} · {ChapterName}";
 }
 
-internal sealed record AuditResult(int Collected, int Total, IReadOnlyList<Collectible> Missing, DateTime LastWritten);
+public sealed record AuditResult(int Collected, int Total, IReadOnlyList<Collectible> Missing, DateTime LastWritten);
 
-internal static class CollectibleAudit
+public static class CollectibleAudit
 {
     private const int CatalogSize = 140;
     private const string AccountClass = "/Script/TCAccountProgress.TCAccountProgressSubsystem";
@@ -129,7 +128,7 @@ internal static class CollectibleAudit
 
     private static Dictionary<string, Collectible> LoadCatalog()
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("EDayTracker.Catalog.csv")
+        using var stream = typeof(CollectibleAudit).Assembly.GetManifestResourceStream("EDayTracker.Catalog.csv")
             ?? throw new InvalidDataException("The bundled campaign catalog is missing.");
         using var csv = new TextFieldParser(stream, Encoding.UTF8);
         csv.SetDelimiters(",");

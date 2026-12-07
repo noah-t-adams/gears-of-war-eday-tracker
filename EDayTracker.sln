@@ -5,6 +5,12 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EDayTracker", "src\EDayTracker\EDayTracker.csproj", "{AD571412-C780-425C-B83B-B81582DBF2E5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EDayTracker.Core", "src\EDayTracker.Core\EDayTracker.Core.csproj", "{7969682E-F0A1-4F7A-8990-71CFFCE29F5F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EDayTracker.Core.Tests", "tests\EDayTracker.Core.Tests\EDayTracker.Core.Tests.csproj", "{0EC208DC-7FDB-4F23-83D7-B5AFF00E15CF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -15,8 +21,19 @@ Global
 		{AD571412-C780-425C-B83B-B81582DBF2E5}.Debug|x64.Build.0 = Debug|x64
 		{AD571412-C780-425C-B83B-B81582DBF2E5}.Release|x64.ActiveCfg = Release|x64
 		{AD571412-C780-425C-B83B-B81582DBF2E5}.Release|x64.Build.0 = Release|x64
+		{7969682E-F0A1-4F7A-8990-71CFFCE29F5F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7969682E-F0A1-4F7A-8990-71CFFCE29F5F}.Debug|x64.Build.0 = Debug|Any CPU
+		{7969682E-F0A1-4F7A-8990-71CFFCE29F5F}.Release|x64.ActiveCfg = Release|Any CPU
+		{7969682E-F0A1-4F7A-8990-71CFFCE29F5F}.Release|x64.Build.0 = Release|Any CPU
+		{0EC208DC-7FDB-4F23-83D7-B5AFF00E15CF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0EC208DC-7FDB-4F23-83D7-B5AFF00E15CF}.Debug|x64.Build.0 = Debug|Any CPU
+		{0EC208DC-7FDB-4F23-83D7-B5AFF00E15CF}.Release|x64.ActiveCfg = Release|Any CPU
+		{0EC208DC-7FDB-4F23-83D7-B5AFF00E15CF}.Release|x64.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0EC208DC-7FDB-4F23-83D7-B5AFF00E15CF} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

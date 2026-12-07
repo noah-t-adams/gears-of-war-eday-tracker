@@ -1,0 +1,44 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64 build and tests
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Build Debug x64
+        run: dotnet build EDayTracker.sln --configuration Debug -p:Platform=x64
+
+      - name: Run save reader tests
+        run: dotnet test --project tests/EDayTracker.Core.Tests/EDayTracker.Core.Tests.csproj --configuration Release
+
+      - name: Verify the portable Release x64 build
+        shell: pwsh
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP 'eday-tracker-publish'
+          dotnet publish src/EDayTracker/EDayTracker.csproj --configuration Release -p:Platform=x64 --output $output
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $files = @(Get-ChildItem -LiteralPath $output -Force)
+          if ($files.Count -ne 1 -or $files[0].PSIsContainer -or $files[0].Name -cne 'EDayTracker.exe') {
+            throw 'Expected a single portable EDayTracker.exe.'
+          }

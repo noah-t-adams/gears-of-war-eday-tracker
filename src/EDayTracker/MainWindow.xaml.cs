@@ -1,5 +1,6 @@
 using System.IO;
 using System.Runtime.InteropServices;
+using EDayTracker.Core;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
