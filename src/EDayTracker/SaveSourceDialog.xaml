@@ -1,0 +1,45 @@
+<ContentDialog
+    x:Class="EDayTracker.SaveSourceDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Choose save" PrimaryButtonText="Scan saves" CloseButtonText="Cancel" DefaultButton="Primary">
+    <StackPanel Spacing="12">
+        <ComboBox x:Name="SaveSource" Header="Platform and save source" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="Xbox app / PC Game Pass" />
+            <ComboBoxItem Content="Windows save files" />
+        </ComboBox>
+
+        <TextBlock x:Name="PlatformDetails" TextWrapping="Wrap"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+        <StackPanel x:Name="FileSelection" Spacing="14">
+            <StackPanel Spacing="5">
+                <TextBlock Text="Account progress save" FontWeight="SemiBold" />
+                <TextBlock x:Name="AccountPath" TextTrimming="CharacterEllipsis"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Browse…" Click="BrowseAccountClicked"
+                            AutomationProperties.Name="Browse for account progress save" />
+                    <Button x:Name="ClearAccountButton" Content="Clear" Click="ClearAccountClicked"
+                            AutomationProperties.Name="Clear account progress save" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Spacing="5">
+                <TextBlock Text="Global campaign save" FontWeight="SemiBold" />
+                <TextBlock x:Name="CampaignPath" TextTrimming="CharacterEllipsis"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Browse…" Click="BrowseCampaignClicked"
+                            AutomationProperties.Name="Browse for global campaign save" />
+                    <Button x:Name="ClearCampaignButton" Content="Clear" Click="ClearCampaignClicked"
+                            AutomationProperties.Name="Clear global campaign save" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock x:Name="LastRead" TextWrapping="Wrap"
+                   Style="{StaticResource CaptionTextBlockStyle}"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        <InfoBar x:Name="PickerError" Title="The file picker could not open" Severity="Error" IsClosable="True" />
+    </StackPanel>
+</ContentDialog>
