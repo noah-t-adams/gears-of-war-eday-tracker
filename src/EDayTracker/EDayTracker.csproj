@@ -28,6 +28,6 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.9457" />
-    <EmbeddedResource Include="..\..\tools\EDayCollectibles.csv" LogicalName="EDayTracker.Catalog.csv" />
+    <ProjectReference Include="..\EDayTracker.Core\EDayTracker.Core.csproj" />
   </ItemGroup>
 </Project>
